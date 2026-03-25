@@ -1,0 +1,235 @@
+:root {
+    --primary: #4f46e5;    /* Indigo 600 */
+    --primary-dark: #4338ca;
+    --primary-light: #e0e7ff;
+    --secondary: #0f172a;  /* Slate 900 */
+    --danger: #ef4444;     /* Red 500 */
+    --success: #10b981;    /* Emerald 500 */
+    --bg-body: #f1f5f9;    /* Slate 100 */
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    margin: 0;
+    padding-bottom: 100px; /* Space untuk menu bawah di HP */
+    line-height: 1.5;
+    overflow-x: hidden; /* Cegah horizontal shift dari scrollbar */
+}
+
+/* --- COMPONENTS --- */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+}
+
+.card-title {
+    font-size: 1.1rem; font-weight: 700; color: var(--text-main);
+    margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem;
+}
+
+.btn-primary {
+    width: 100%; padding: 0.875rem; background-color: var(--primary); color: white;
+    border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer;
+    transition: background 0.2s; box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);
+}
+.btn-primary:hover { background-color: var(--primary-dark); }
+
+.input-control {
+    width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border);
+    border-radius: 0.75rem; font-size: 0.95rem; box-sizing: border-box;
+    transition: border-color 0.2s; background: #f8fafc;
+}
+.input-control:focus { outline:none; border-color: var(--primary); background: white; }
+.form-group { margin-bottom: 1rem; }
+
+/* --- HEADER --- */
+header {
+    background: white;
+    padding: 1.5rem 1.5rem 3rem 1.5rem;
+    border-bottom-left-radius: 2rem;
+    border-bottom-right-radius: 2rem;
+    position: relative; z-index: 10;
+    background: linear-gradient(180deg, #4f46e5 0%, #4338ca 80%);
+    color: white;
+}
+
+.header-user-info {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;
+    max-width: 1200px; margin-left: auto; margin-right: auto;
+}
+
+.balance-section {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    max-width: 500px; margin: 0 auto; /* Supaya tidak terlalu lebar */
+}
+.balance-section::after {
+    content:''; position: absolute; top: -30px; right: -30px; width: 100px; height: 100px;
+    background: rgba(255,255,255,0.1); border-radius: 50%;
+}
+.balance-amount { font-size: 2.25rem; font-weight: 800; margin: 0.25rem 0; letter-spacing: -1px; }
+
+/* --- LAYOUT CONTAINER --- */
+.container {
+    max-width: 100%;
+    padding: 0 1.5rem;
+    margin-top: -2rem; /* Overlap effect */
+    position: relative; z-index: 20;
+}
+
+/* STATS GRID */
+.stats-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    max-width: 500px; margin-left: auto; margin-right: auto; /* Center on mobile */
+}
+.stat-box {
+    background: white; border-radius: 1rem; padding: 1rem 0.5rem;
+    box-shadow: var(--shadow-md); text-align: center;
+    display: flex; flex-direction: column; justify-content: center;
+}
+.stat-title { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+.stat-value { font-size: 0.9rem; font-weight: 700; margin-top: 0.25rem; }
+.stat-box.income .stat-value { color: var(--success); }
+.stat-box.expense .stat-value { color: var(--danger); }
+.stat-box.saving .stat-value { color: var(--primary); }
+
+/* --- MOBILE BOTTOM NAV (Default) --- */
+.view-switcher {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: white; padding: 0.5rem; border-radius: 100px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+    display: flex; gap: 0.25rem; z-index: 100;
+    border: 1px solid var(--border);
+    width: auto;
+}
+.view-btn {
+    border: none; background: transparent; padding: 0.75rem 1.25rem;
+    border-radius: 100px; font-weight: 600; font-size: 0.85rem;
+    color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    cursor: pointer; transition: background-color 0.3s, color 0.3s;
+    white-space: nowrap;
+    flex: 1; /* Semua tombol ukuran sama */
+    min-width: 0;
+}
+.view-btn.active { background: var(--primary-light); color: var(--primary); }
+.view-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+/* --- RESPONSIVE DESKTOP TWEAKS (> 1024px) --- */
+@media (min-width: 1024px) {
+    body {
+        padding-bottom: 0;
+    }
+    
+    header {
+        padding-bottom: 5rem;
+        background: var(--primary); /* Solid color or gradient */
+        border-radius: 0;
+    }
+
+    /* Layout Grid Dashboard */
+    .container {
+        max-width: 1200px; margin: -4rem auto 0;
+        display: grid;
+        grid-template-columns: 350px 1fr; /* Sidebar/Form kiri, Konten kanan */
+        gap: 2rem;
+        align-items: start;
+    }
+
+    /* Stats pindah ke atas full width di grid */
+    .stats-grid {
+        grid-column: 1 / -1;
+        max-width: 100%;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+    .stat-box {
+        flex-direction: row; justify-content: space-between; padding: 1.5rem;
+        text-align: left; align-items: center;
+    }
+    .stat-title { font-size: 0.8rem; }
+    .stat-value { font-size: 1.5rem; }
+
+    /* Input Form di Kiri */
+    #inputCard {
+        grid-column: 1;
+        position: sticky; top: 2rem;
+    }
+
+    /* Content Kanan */
+    #contentArea {
+        grid-column: 2;
+    }
+
+    /* Navigation pindah ke atas konten kanan (Tab Style) */
+    .view-switcher {
+        position: static; transform: none;
+        margin-bottom: 1.5rem; width: 100%;
+        justify-content: flex-start;
+        background: transparent; box-shadow: none; border: none; padding: 0;
+    }
+    .view-btn {
+        background: white; border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+    }
+    .view-btn.active {
+        background: var(--primary); color: white; border-color: var(--primary);
+    }
+}
+
+/* Helpers */
+.text-income { color: var(--success); }
+.text-saving { color: var(--primary); }
+.text-expense { color: var(--text-main); }
+.trans-item { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.trans-item:last-child { border:none; }
+.icon-box { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.icon-income { background: #dcfce7; color: var(--success); }
+.icon-saving { background: #e0e7ff; color: var(--primary); }
+.icon-expense { background: #fee2e2; color: var(--danger); }
+.filter-bar { display: flex; gap: 0.5rem; overflow-x: auto; margin-bottom: 1rem; }
+.filter-select { padding: 0.5rem 1rem; border-radius: 2rem; border: 1px solid var(--border); background: white; }
+.btn-export { background: white; border: 1px solid var(--border); padding: 0.5rem 1rem; border-radius: 2rem; font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; cursor: pointer; text-decoration: none; color: var(--text-main); font-weight: 600; }
+
+/* Auth */
+.auth-container { max-width: 400px; margin: 10vh auto; padding: 1rem; }
+.auth-card { background: white; padding: 2rem; border-radius: 1.5rem; text-align: center; box-shadow: var(--shadow-md); }
+.btn-secondary {
+    background: transparent; border: none; color: var(--text-muted);
+    font-size: 0.85rem; margin-top: 1.5rem; cursor: pointer;
+    text-decoration: underline; transition: color 0.2s;
+}
+.btn-secondary:hover { color: var(--primary); }
+.toggle-group { display: flex; gap: 0.5rem; background: #f1f5f9; padding: 0.25rem; border-radius: 0.75rem; margin-bottom: 1rem; }
+.toggle-btn { flex: 1; padding: 0.6rem; border: none; background: transparent; font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 0.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; font-size: 0.8rem; }
+.toggle-btn.active { background: white; color: var(--text-main); box-shadow: var(--shadow-sm); }
+.toggle-btn.active.income { color: var(--success); }
+.toggle-btn.active.saving { color: var(--primary); }
+.toggle-btn.active.expense { color: var(--danger); }
+
+/* Modal */
+.modal-overlay { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 200; backdrop-filter: blur(2px); }
+.modal-overlay.active { display: flex; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; }
+.btn-cancel { background: transparent; border: none; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+.toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #1e293b; color: white; padding: 12px 24px; border-radius: 50px; z-index: 300; transition: 0.4s; opacity: 0; display: flex; gap: 0.5rem; align-items: center; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }

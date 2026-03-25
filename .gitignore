@@ -1,0 +1,29 @@
+# Environment / IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.env
+task.md
+*.sublime-project
+*.sublime-workspace
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+error_log
+
+# Dependencies (jika nanti pakai composer)
+/vendor/
+composer.lock
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+*~
